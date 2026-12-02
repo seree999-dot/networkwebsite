@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Network - โลกของระบบเครือข่ายคอมพิวเตอร์</title>
+    <!-- Google Fonts: Prompt & Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#050b14',
+                            navy: '#0a1628',
+                            card: '#0f213d',
+                            border: '#1e3a6e',
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cyber-dark text-slate-200 font-sans antialiased selection:bg-cyber-cyan selection:text-cyber-dark overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cyber-dark/80 backdrop-blur-md border-b border-cyber-border/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyber-cyan to-cyber-blue flex items-center justify-center text-cyber-dark font-bold shadow-lg shadow-cyber-cyan/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-network-wired text-lg"></i>
+                    </div>
+                    <span class="font-bold text-lg tracking-wide text-white">NET<span class="text-cyber-cyan">VERSE</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#types" class="text-slate-300 hover:text-cyber-cyan transition-colors">ประเภทเครือข่าย</a>
+                    <a href="#devices" class="text-slate-300 hover:text-cyber-cyan transition-colors">อุปกรณ์สำคัญ</a>
+                    <a href="#osi" class="text-slate-300 hover:text-cyber-cyan transition-colors">OSI 7 Layers</a>
+                    <a href="#quiz" class="px-4 py-2 rounded-full bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 hover:bg-cyber-cyan hover:text-cyber-dark transition-all">
+                        แบบทดสอบ
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-cyber-card focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-navy border-b border-cyber-border px-4 pt-2 pb-4 space-y-2">
+            <a href="#types" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-cyber-card hover:text-cyber-cyan">ประเภทเครือข่าย</a>
+            <a href="#devices" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-cyber-card hover:text-cyber-cyan">อุปกรณ์สำคัญ</a>
+            <a href="#osi" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-cyber-card hover:text-cyber-cyan">OSI 7 Layers</a>
+            <a href="#quiz" class="block px-3 py-2 rounded-lg text-base font-medium text-cyber-cyan bg-cyber-cyan/10">แบบทดสอบความเข้าใจ</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Interactive Network Canvas Background -->
+        <canvas id="networkCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+        
+        <!-- Ambient Radial Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyber-blue/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyber-card/80 border border-cyber-cyan/30 text-cyber-cyan text-xs sm:text-sm font-medium mb-6 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-ping"></span>
+                พื้นฐานเทคโนโลยีสารสนเทศยุคดิจิทัล
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-6 tracking-tight">
+                เจาะลึกโลกของ<br class="sm:hidden">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-blue-400 to-purple-400">
+                    ระบบเครือข่ายคอมพิวเตอร์
+                </span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10">
+                เรียนรู้หลักการทำงานของการเชื่อมต่อข้อมูลระดับโลก ตั้งแต่โครงสร้างเครือข่ายพื้นฐาน อุปกรณ์สำคัญ ไปจนถึงมาตรฐานการสื่อสาร OSI 7 Layers ในรูปแบบอินเทอร์แอคทีฟ
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#types" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-500 text-cyber-dark font-semibold text-base shadow-lg shadow-cyber-cyan/25 hover:shadow-cyber-cyan/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    <span>เริ่มต้นเรียนรู้</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#quiz" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cyber-card/80 border border-cyber-border text-white font-medium text-base hover:border-cyber-cyan/50 hover:bg-cyber-card transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-brain text-cyber-cyan"></i>
+                    <span>ทดสอบความรู้</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="space-y-24 sm:space-y-32 pb-24">
+
+        <!-- 2. Types of Networks Section -->
+        <section id="types" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-cyber-cyan text-sm font-semibold tracking-wider uppercase">Network Classifications</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">ประเภทของเครือข่ายคอมพิวเตอร์</h2>
+                <p class="text-slate-400 text-sm sm:text-base">การแบ่งประเภทของเครือข่ายตามขนาดพื้นที่ทางภูมิศาสตร์และระยะทางการเชื่อมต่อ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- PAN Card -->
+                <div class="group bg-cyber-card/70 backdrop-blur-sm border border-cyber-border rounded-2xl p-6 hover:border-cyber-cyan/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-bluetooth-b text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                                ระยะ 1 - 10 เมตร
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-1">PAN</h3>
+                        <p class="text-xs text-purple-300 font-medium mb-3">Personal Area Network</p>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            เครือข่ายส่วนบุคคล ใช้เชื่อมต่ออุปกรณ์พกพารอบตัวผู้ใช้งานในระยะใกล้มาก
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-border/60">
+                        <p class="text-xs text-slate-400 font-medium mb-1">ตัวอย่างการใช้งาน:</p>
+                        <p class="text-xs text-slate-200">Bluetooth หูฟังไร้สาย, Smartwatch, AirDrop, การแชร์ Hotspot มือถือ</p>
+                    </div>
+                </div>
+
+                <!-- LAN Card -->
+                <div class="group bg-cyber-card/70 backdrop-blur-sm border border-cyber-border rounded-2xl p-6 hover:border-cyber-cyan/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-cyan/15 border border-cyber-cyan/30 flex items-center justify-center text-cyber-cyan group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-house-laptop text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20">
+                                ระยะ 10 ม. - 1 กม.
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-1">LAN</h3>
+                        <p class="text-xs text-cyber-cyan font-medium mb-3">Local Area Network</p>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            เครือข่ายเฉพาะที่ เชื่อมต่อคอมพิวเตอร์ภายในอาคารเดียวกัน มีความเร็วสูงและเสถียร
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-border/60">
+                        <p class="text-xs text-slate-400 font-medium mb-1">ตัวอย่างการใช้งาน:</p>
+                        <p class="text-xs text-slate-200">เครือข่ายในบ้าน, สำนักงาน, ห้องปฏิบัติการคอมพิวเตอร์, Wi-Fi ภายในอาคาร</p>
+                    </div>
+                </div>
+
+                <!-- MAN Card -->
+                <div class="group bg-cyber-card/70 backdrop-blur-sm border border-cyber-border rounded-2xl p-6 hover:border-cyber-cyan/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-city text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                                ระยะ 5 - 50 กม.
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-1">MAN</h3>
+                        <p class="text-xs text-blue-300 font-medium mb-3">Metropolitan Area Network</p>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            เครือข่ายระดับเมือง เชื่อมต่อเครือข่าย LAN หลายแห่งเข้าด้วยกันครอบคลุมพื้นที่ในเมืองหรือจังหวัด
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-border/60">
+                        <p class="text-xs text-slate-400 font-medium mb-1">ตัวอย่างการใช้งาน:</p>
+                        <p class="text-xs text-slate-200">เครือข่ายเคเบิลทีวีประจำเมือง, เครือข่ายมหาวิทยาลัยหลายวิทยาเขต, ระบบกล้องวงจรปิดเทศบาล</p>
+                    </div>
+                </div>
+
+                <!-- WAN Card -->
+                <div class="group bg-cyber-card/70 backdrop-blur-sm border border-cyber-border rounded-2xl p-6 hover:border-cyber-cyan/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-globe text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                ระยะ &gt; 100 กม. / ทั่วโลก
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-1">WAN</h3>
+                        <p class="text-xs text-emerald-300 font-medium mb-3">Wide Area Network</p>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            เครือข่ายบริเวณกว้าง เชื่อมต่อข้ามประเทศหรือข้ามทวีปผ่านสายใยแก้วนำแสงใต้ทะเลและดาวเทียม
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-border/60">
+                        <p class="text-xs text-slate-400 font-medium mb-1">ตัวอย่างการใช้งาน:</p>
+                        <p class="text-xs text-slate-200">ระบบอินเทอร์เน็ต (Internet), เครือข่ายธนาคารระหว่างประเทศ, ระบบองค์กรข้ามชาติ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Network Devices Section -->
+        <section id="devices" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-cyber-cyan text-sm font-semibold tracking-wider uppercase">Hardware Infrastructure</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">อุปกรณ์เครือข่ายที่สำคัญ</h2>
+                <p class="text-slate-400 text-sm sm:text-base">คลิกเลือกอุปกรณ์ด้านล่างเพื่อดูหน้าที่การทำงาน สัญลักษณ์ทางเครือข่าย และระดับชั้นการทำงาน</p>
+            </div>
+
+            <div class="bg-cyber-navy/90 border border-cyber-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <!-- Device Selector Tabs -->
+                <div id="device-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Device Detail Display Panel -->
+                <div id="device-display" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-cyber-card/60 border border-cyber-border/80 rounded-2xl p-6 sm:p-8 transition-all duration-300">
+                    <!-- Left: Visual Symbol & Badge -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 bg-cyber-dark/70 rounded-2xl border border-cyber-border/50 text-center">
+                        <div id="device-svg-container" class="w-32 h-32 mb-4 flex items-center justify-center text-cyber-cyan">
+                            <!-- Custom SVG Symbol injected by JS -->
+                        </div>
+                        <span id="device-layer-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30">
+                            Layer 3: Network
+                        </span>
+                        <p class="text-xs text-slate-400 mt-2">สัญลักษณ์มาตรฐานในแผนผังเครือข่าย</p>
+                    </div>
+
+                    <!-- Right: Detailed Description -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h3 id="device-title" class="text-2xl sm:text-3xl font-bold text-white">Router (เราเตอร์)</h3>
+                            <span id="device-tag" class="text-xs px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-300 font-medium">อุปกรณ์จัดเส้นทาง</span>
+                        </div>
+                        <p id="device-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            ทำหน้าที่เชื่อมต่อเครือข่ายต่างวงเข้าด้วยกัน และเลือกเส้นทางที่ดีที่สุด (Routing) ในการส่งแพ็กเก็ตข้อมูลไปยังปลายทางโดยอ้างอิงจาก IP Address
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-cyber-dark/50 p-4 rounded-xl border border-cyber-border/50">
+                                <h4 class="text-xs font-semibold text-cyber-cyan uppercase mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-microchip"></i> หน้าที่หลัก
+                                </h4>
+                                <p id="device-role" class="text-xs sm:text-sm text-slate-300">วิเคราะห์ IP Address, แจก IP อัตโนมัติ (DHCP) และทำ NAT เพื่อออกอินเทอร์เน็ต</p>
+                            </div>
+                            <div class="bg-cyber-dark/50 p-4 rounded-xl border border-cyber-border/50">
+                                <h4 class="text-xs font-semibold text-purple-400 uppercase mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot"></i> จุดติดตั้งทั่วไป
+                                </h4>
+                                <p id="device-usage" class="text-xs sm:text-sm text-slate-300">จุดเชื่อมต่อระหว่างเครือข่ายภายในบ้าน/องค์กร กับผู้ให้บริการอินเทอร์เน็ต (ISP)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. OSI 7 Layers Interactive Model -->
+        <section id="osi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-cyber-cyan text-sm font-semibold tracking-wider uppercase">Reference Architecture</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">แบบจำลอง OSI 7 Layers</h2>
+                <p class="text-slate-400 text-sm sm:text-base">มาตรฐานการสื่อสารข้อมูลแบ่งออกเป็น 7 ชั้น คลิกที่แต่ละชั้นเพื่อดูหน้าที่ โปรโตคอล และหน่วยข้อมูล (PDU)</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Interactive Stack of 7 Layers -->
+                <div class="lg:col-span-5 space-y-2.5" id="osi-stack">
+                    <!-- Layers 7 down to 1 injected by JS -->
+                </div>
+
+                <!-- Right Column: Selected Layer Details -->
+                <div class="lg:col-span-7 bg-cyber-card/80 backdrop-blur-md border border-cyber-border rounded-3xl p-6 sm:p-8 sticky top-24 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-cyber-border pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span id="osi-number-badge" class="w-10 h-10 rounded-xl bg-cyber-cyan text-cyber-dark font-bold text-lg flex items-center justify-center shadow-lg shadow-cyber-cyan/20">
+                                    7
+                                </span>
+                                <div>
+                                    <h3 id="osi-name" class="text-2xl font-bold text-white">Application Layer</h3>
+                                    <p id="osi-thai-name" class="text-xs sm:text-sm text-cyber-cyan">ชั้นการประยุกต์ใช้งาน</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">หน่วยข้อมูล (PDU)</span>
+                            <span id="osi-pdu" class="inline-block mt-1 px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 font-semibold text-sm">
+                                Data (ข้อมูล)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-cyber-cyan"></i> หน้าที่การทำงานหลัก
+                            </h4>
+                            <p id="osi-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed bg-cyber-dark/50 p-4 rounded-xl border border-cyber-border/50">
+                                เป็นชั้นที่อยู่ใกล้ชิดกับผู้ใช้งานมากที่สุด ทำหน้าที่เป็นตัวกลางเชื่อมต่อระหว่างซอฟต์แวร์แอปพลิเคชันของผู้ใช้กับระบบเครือข่าย เพื่อให้สามารถรับ-ส่งข้อมูลได้อย่างถูกต้อง
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-code-branch text-cyber-cyan"></i> โปรโตคอลและเทคโนโลยีที่เกี่ยวข้อง
+                            </h4>
+                            <div id="osi-protocols" class="flex flex-wrap gap-2">
+                                <!-- Protocol badges injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-950/40 border border-blue-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mt-1"></i>
+                            <div>
+                                <h5 class="text-xs font-semibold text-blue-200 uppercase mb-1">ตัวอย่างในชีวิตประจำวัน</h5>
+                                <p id="osi-example" class="text-xs sm:text-sm text-slate-300">
+                                    การเปิดเว็บไซต์ผ่านเบราว์เซอร์ (HTTP/HTTPS), การรับส่งอีเมล (SMTP/IMAP) หรือการโอนย้ายไฟล์ (FTP)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Network Quiz Section -->
+        <section id="quiz" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="text-center mb-10">
+                <span class="text-cyber-cyan text-sm font-semibold tracking-wider uppercase">Knowledge Check</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">แบบทดสอบความเข้าใจระบบเครือข่าย</h2>
+                <p class="text-slate-400 text-sm sm:text-base">ทดสอบความรู้ทั้ง 5 ข้อ เพื่อทบทวนเนื้อหาที่คุณได้เรียนรู้ไป</p>
+            </div>
+
+            <div class="bg-cyber-navy border border-cyber-border rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-xs font-medium text-slate-400 mb-2">
+                        <span id="quiz-progress-text">ข้อที่ 1 จาก 5</span>
+                        <span id="quiz-score-live" class="text-cyber-cyan">คะแนนปัจจุบัน: 0</span>
+                    </div>
+                    <div class="w-full h-2 bg-cyber-dark rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyber-cyan to-blue-500 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz Question Container -->
+                <div id="quiz-question-box">
+                    <h3 id="quiz-question" class="text-lg sm:text-xl font-semibold text-white mb-6 leading-relaxed">
+                        คำถามจะปรากฏที่นี่...
+                    </h3>
+
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Option buttons injected by JS -->
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed">
+                        <!-- Feedback injected by JS -->
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-cyber-cyan text-cyber-dark font-semibold text-sm hover:bg-cyan-300 transition-colors items-center gap-2">
+                            <span>ข้อถัดไป</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen (Hidden initially) -->
+                <div id="quiz-result-box" class="hidden text-center py-6 space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-cyber-cyan/15 border-2 border-cyber-cyan flex items-center justify-center text-cyber-cyan text-3xl shadow-lg shadow-cyber-cyan/20">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">สรุปผลคะแนนของคุณ</h3>
+                        <p id="quiz-final-score" class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-blue-400 my-3">
+                            5 / 5 คะแนน
+                        </p>
+                        <p id="quiz-final-message" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto">
+                            ยอดเยี่ยมมาก! คุณมีความเข้าใจพื้นฐานเกี่ยวกับระบบเครือข่ายคอมพิวเตอร์เป็นอย่างดี
+                        </p>
+                    </div>
+                    <button id="quiz-restart-btn" class="px-8 py-3 rounded-xl bg-cyber-card border border-cyber-cyan/50 text-cyber-cyan font-semibold text-sm hover:bg-cyber-cyan hover:text-cyber-dark transition-all inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>ทำแบบทดสอบอีกครั้ง</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="bg-cyber-navy border-t border-cyber-border/80 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-cyber-border/50">
+                <!-- Brand & Summary -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyber-cyan to-cyber-blue flex items-center justify-center text-cyber-dark font-bold">
+                            <i class="fa-solid fa-network-wired text-sm"></i>
+                        </div>
+                        <span class="font-bold text-lg text-white">NET<span class="text-cyber-cyan">VERSE</span></span>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        สื่อการเรียนรู้อินเทอร์แอคทีฟเรื่องระบบเครือข่ายคอมพิวเตอร์ (Computer Network) สรุปเนื้อหาสำคัญให้เข้าใจง่าย สำหรับนักเรียน นักศึกษา และผู้สนใจด้านเทคโนโลยี
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">หมวดหมู่เนื้อหา</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#types" class="hover:text-cyber-cyan transition-colors">1. ประเภทของเครือข่าย (PAN, LAN, MAN, WAN)</a></li>
+                        <li><a href="#devices" class="hover:text-cyber-cyan transition-colors">2. อุปกรณ์เครือข่ายที่สำคัญ (Network Devices)</a></li>
+                        <li><a href="#osi" class="hover:text-cyber-cyan transition-colors">3. แบบจำลองมาตรฐาน OSI 7 Layers</a></li>
+                        <li><a href="#quiz" class="hover:text-cyber-cyan transition-colors">4. แบบทดสอบทบทวนความรู้</a></li>
+                    </ul>
+                </div>
+
+                <!-- Reference Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">แหล่งข้อมูลอ้างอิงพื้นฐาน</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-cyber-cyan text-xs"></i>
+                            <span>ISO/IEC 7498-1 (OSI Reference Model)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-cyber-cyan text-xs"></i>
+                            <span>IEEE 802 Standards (Ethernet & Wi-Fi)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-cyber-cyan text-xs"></i>
+                            <span>IETF RFCs (TCP/IP Protocol Suite)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 NETVERSE Learning Portal. สื่อการเรียนรู้ระบบเครือข่ายคอมพิวเตอร์</p>
+                <a href="#" class="text-slate-400 hover:text-cyber-cyan flex items-center gap-1.5 transition-colors">
+                    <span>กลับขึ้นด้านบน</span>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // --- 1. Hero Section Animated Network Canvas ---
+            const canvas = document.getElementById('networkCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationFrameId;
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+                initParticles();
+            }
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.7;
+                    this.vy = (Math.random() - 0.5) * 0.7;
+                    this.radius = Math.random() * 2 + 1.5;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#00f0ff';
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 85);
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animateNetwork() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${0.25 * (1 - dist / 140)})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                animationFrameId = requestAnimationFrame(animateNetwork);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateNetwork();
+
+            // --- 3. Interactive Network Devices Data & Logic ---
+            const devicesData = [
+                {
+                    id: 'router',
+                    name: 'Router',
+                    thaiName: 'เราเตอร์',
+                    tag: 'อุปกรณ์จัดเส้นทาง',
+                    layer: 'Layer 3: Network Layer',
+                    desc: 'ทำหน้าที่เชื่อมต่อเครือข่ายต่างวงเข้าด้วยกัน และคำนวณเลือกเส้นทางที่ดีที่สุด (Routing) ในการส่งแพ็กเก็ตข้อมูลไปยังปลายทางโดยอ้างอิงจาก IP Address',
+                    role: 'วิเคราะห์ IP Address, แจก IP อัตโนมัติ (DHCP) และแปลงที่อยู่เครือข่าย (NAT) เพื่อเชื่อมต่ออินเทอร์เน็ต',
+                    usage: 'ติดตั้งเป็นประตูหลัก (Gateway) ระหว่างเครือข่ายภายในบ้าน/องค์กร กับผู้ให้บริการอินเทอร์เน็ต (ISP)',
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 stroke-current" fill="none" stroke-width="3">
+                            <circle cx="50" cy="50" r="38" class="fill-cyber-cyan/10"/>
+                            <path d="M50 22 L50 42 M43 29 L50 22 L57 29" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M50 78 L50 58 M43 71 L50 78 L57 71" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 50 L42 50 M29 43 L22 50 L29 57" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M78 50 L58 50 M71 43 L78 50 L71 57" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>`
+                },
+                {
+                    id: 'switch',
+                    name: 'Switch',
+                    thaiName: 'สวิตช์',
+                    tag: 'อุปกรณ์กระจายสัญญาณ LAN',
+                    layer: 'Layer 2: Data Link Layer',
+                    desc: 'ทำหน้าที่เชื่อมต่ออุปกรณ์หลายเครื่องเข้าด้วยกันภายในเครือข่าย LAN เดียวกัน โดยส่งข้อมูลไปยังเครื่องปลายทางที่ต้องการอย่างเจาะจงผ่าน MAC Address',
+                    role: 'เรียนรู้และจดจำ MAC Address ของแต่ละพอร์ต ลดการชนกันของข้อมูล (Collision) และเพิ่มความเร็วในวง LAN',
+                    usage: 'ติดตั้งในตู้แร็คของสำนักงาน โรงเรียน หรือห้องเซิร์ฟเวอร์ เพื่อเชื่อมคอมพิวเตอร์และเครื่องพิมพ์เข้าด้วยกัน',
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 stroke-current" fill="none" stroke-width="3">
+                            <rect x="14" y="30" width="72" height="40" rx="8" class="fill-cyber-cyan/10"/>
+                            <path d="M26 43 L74 43 M66 37 L74 43 L66 49" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M74 57 L26 57 M34 51 L26 57 L34 63" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>`
+                },
+                {
+                    id: 'ap',
+                    name: 'Access Point',
+                    thaiName: 'แอคเซสพอยต์',
+                    tag: 'จุดกระจายสัญญาณไร้สาย',
+                    layer: 'Layer 2: Data Link (Wi-Fi)',
+                    desc: 'ทำหน้าที่แปลงสัญญาณข้อมูลจากสายแลน (Wired) ให้กลายเป็นคลื่นวิทยุไร้สาย (Wi-Fi) เพื่อให้อุปกรณ์พกพาสามารถเชื่อมต่อเข้าสู่ระบบเครือข่ายได้',
+                    role: 'กระจายสัญญาณ Wi-Fi (มาตรฐาน IEEE 802.11) และบริหารจัดการการเชื่อมต่อไร้สายของอุปกรณ์จำนวนมาก',
+                    usage: 'ติดตั้งบนเพดานหรือผนังภายในอาคาร คาเฟ่ โรงแรม ห้างสรรพสินค้า และสำนักงาน',
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 stroke-current" fill="none" stroke-width="3">
+                            <rect x="25" y="62" width="50" height="16" rx="4" class="fill-cyber-cyan/10"/>
+                            <circle cx="50" cy="48" r="4" fill="currentColor"/>
+                            <path d="M36 38 A18 18 0 0 1 64 38" stroke-linecap="round"/>
+                            <path d="M26 28 A32 32 0 0 1 74 28" stroke-linecap="round"/>
+                          </svg>`
+                },
+                {
+                    id: 'firewall',
+                    name: 'Firewall',
+                    thaiName: 'ไฟร์วอลล์',
+                    tag: 'ระบบรักษาความปลอดภัย',
+                    layer: 'Layer 3 - 7: Security',
+                    desc: 'ทำหน้าที่เป็นกำแพงป้องกันและตรวจสอบการจราจรของข้อมูล (Traffic) ที่เข้า-ออกจากเครือข่าย ตามกฎความปลอดภัยที่กำหนดไว้ เพื่อป้องกันการโจมตีทางไซเบอร์',
+                    role: 'กรองแพ็กเก็ตข้อมูล บล็อกพอร์ตหรือ IP ที่ไม่น่าเชื่อถือ และป้องกันการบุกรุกจากแฮกเกอร์หรือมัลแวร์',
+                    usage: 'ติดตั้งบริเวณขอบเขตระหว่างเครือข่ายภายในองค์กรกับอินเทอร์เน็ตภายนอก (มีทั้งแบบ Hardware และ Software)',
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 stroke-current" fill="none" stroke-width="3">
+                            <path d="M50 16 L80 28 V52 C80 70 66 82 50 88 C34 82 20 70 20 52 V28 L50 16 Z" class="fill-cyber-cyan/10"/>
+                            <path d="M32 45 H68 M32 58 H68 M50 32 V72" stroke-opacity="0.7"/>
+                          </svg>`
+                },
+                {
+                    id: 'modem',
+                    name: 'Modem',
+                    thaiName: 'โมเด็ม',
+                    tag: 'อุปกรณ์แปลงสัญญาณ',
+                    layer: 'Layer 1: Physical Layer',
+                    desc: 'ย่อมาจาก Modulator-Demodulator ทำหน้าที่แปลงสัญญาณดิจิทัลจากคอมพิวเตอร์ให้เป็นสัญญาณอนาล็อกหรือสัญญาณแสง เพื่อส่งผ่านสายสื่อสารไปยังผู้ให้บริการอินเทอร์เน็ต',
+                    role: 'แปลงสัญญาณไป-กลับ (Modulate & Demodulate) ระหว่างสายสัญญาณภายนอก (Fiber/DSL) กับระบบดิจิทัลในบ้าน',
+                    usage: 'ติดตั้งเป็นจุดรับสัญญาณสาย Fiber Optic แรกสุดที่ลากเข้ามาในบ้านหรืออาคาร (ปัจจุบันมักรวมกับ Router เป็น ONU)',
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 stroke-current" fill="none" stroke-width="3">
+                            <rect x="18" y="45" width="64" height="28" rx="6" class="fill-cyber-cyan/10"/>
+                            <line x1="30" y1="45" x2="30" y2="22" stroke-linecap="round"/>
+                            <line x1="70" y1="45" x2="70" y2="22" stroke-linecap="round"/>
+                            <circle cx="32" cy="59" r="3" fill="currentColor"/>
+                            <circle cx="44" cy="59" r="3" fill="currentColor"/>
+                            <circle cx="56" cy="59" r="3" fill="currentColor"/>
+                          </svg>`
+                }
+            ];
+
+            const deviceTabsContainer = document.getElementById('device-tabs');
+            let activeDeviceIndex = 0;
+
+            function renderDeviceTabs() {
+                deviceTabsContainer.innerHTML = devicesData.map((dev, idx) => `
+                    <button onclick="selectDevice(${idx})" class="px-4 py-3 rounded-xl font-medium text-sm transition-all flex flex-col items-center justify-center gap-1 border ${
+                        idx === activeDeviceIndex
+                        ? 'bg-cyber-cyan text-cyber-dark border-cyber-cyan font-bold shadow-lg shadow-cyber-cyan/25'
+                        : 'bg-cyber-card/70 text-slate-300 border-cyber-border hover:border-cyber-cyan/50 hover:text-white'
+                    }">
+                        <span>${dev.name}</span>
+                        <span class="text-[11px] opacity-80 font-normal">${dev.thaiName}</span>
+                    </button>
+                `).join('');
+            }
+
+            window.selectDevice = function(index) {
+                activeDeviceIndex = index;
+                const dev = devicesData[index];
+                renderDeviceTabs();
+                document.getElementById('device-svg-container').innerHTML = dev.svg;
+                document.getElementById('device-layer-badge').textContent = dev.layer;
+                document.getElementById('device-title').textContent = `${dev.name} (${dev.thaiName})`;
+                document.getElementById('device-tag').textContent = dev.tag;
+                document.getElementById('device-desc').textContent = dev.desc;
+                document.getElementById('device-role').textContent = dev.role;
+                document.getElementById('device-usage').textContent = dev.usage;
+            };
+
+            selectDevice(0);
+
+            // --- 4. OSI 7 Layers Interactive Data & Logic ---
+            const osiLayers = [
+                {
+                    num: 7,
+                    name: 'Application Layer',
+                    thai: 'ชั้นการประยุกต์ใช้งาน',
+                    pdu: 'Data (ข้อมูล)',
+                    color: 'from-rose-500 to-pink-600',
+                    desc: 'เป็นชั้นที่อยู่ใกล้ชิดกับผู้ใช้งานมากที่สุด ทำหน้าที่เป็นตัวกลางเชื่อมต่อระหว่างซอฟต์แวร์แอปพลิเคชันของผู้ใช้กับระบบเครือข่าย เพื่อให้โปรแกรมต่างๆ สามารถสื่อสารข้อมูลกันได้',
+                    protocols: ['HTTP / HTTPS', 'FTP', 'SMTP', 'DNS', 'DHCP', 'SSH'],
+                    example: 'การเปิดเว็บไซต์ผ่าน Google Chrome, การรับส่งอีเมล หรือการแชทผ่านแอปพลิเคชัน'
+                },
+                {
+                    num: 6,
+                    name: 'Presentation Layer',
+                    thai: 'ชั้นการนำเสนอข้อมูล',
+                    pdu: 'Data (ข้อมูล)',
+                    color: 'from-orange-500 to-amber-600',
+                    desc: 'ทำหน้าที่แปลงรูปแบบข้อมูลให้เป็นมาตรฐานเดียวกันเพื่อให้ระบบต่างชนิดกันเข้าใจตรงกัน รวมถึงการเข้ารหัสข้อมูล (Encryption) และการบีบอัดข้อมูล (Compression)',
+                    protocols: ['SSL / TLS', 'JPEG', 'PNG', 'MPEG', 'ASCII / UTF-8'],
+                    example: 'การเข้ารหัส HTTPS เพื่อความปลอดภัยเวลาทำธุรกรรมธนาคาร หรือการบีบอัดไฟล์รูปภาพและวิดีโอ'
+                },
+                {
+                    num: 5,
+                    name: 'Session Layer',
+                    thai: 'ชั้นควบคุมการสื่อสาร',
+                    pdu: 'Data (ข้อมูล)',
+                    color: 'from-amber-500 to-yellow-600',
+                    desc: 'ทำหน้าที่สร้าง ควบคุม และสิ้นสุดการเชื่อมต่อ (Session) ระหว่างเครื่องต้นทางและปลายทาง รวมถึงการจัดการจุดซิงโครไนซ์หากการส่งข้อมูลขาดตอน',
+                    protocols: ['NetBIOS', 'RPC', 'PPTP', 'SAP'],
+                    example: 'การล็อกอินเข้าสู่ระบบเว็บไซต์ค้างไว้ หรือการประชุมวิดีโอคอลออนไลน์ที่ต้องรักษาสถานะการเชื่อมต่อตลอดเวลา'
+                },
+                {
+                    num: 4,
+                    name: 'Transport Layer',
+                    thai: 'ชั้นขนส่งข้อมูล',
+                    pdu: 'Segment / Datagram',
+                    color: 'from-emerald-500 to-teal-600',
+                    desc: 'ทำหน้าที่แบ่งข้อมูลขนาดใหญ่ออกเป็นส่วนย่อยๆ (Segmentation) ควบคุมความถูกต้องในการส่งข้อมูล และระบุหมายเลขพอร์ต (Port Number) เพื่อส่งให้ถูกแอปพลิเคชัน',
+                    protocols: ['TCP (เน้นความถูกต้อง)', 'UDP (เน้นความรวดเร็ว)'],
+                    example: 'TCP ใช้กับการดาวน์โหลดไฟล์และเปิดเว็บ ส่วน UDP ใช้กับการสตรีมมิ่งวิดีโอสดและเกมออนไลน์'
+                },
+                {
+                    num: 3,
+                    name: 'Network Layer',
+                    thai: 'ชั้นควบคุมเครือข่าย',
+                    pdu: 'Packet (แพ็กเก็ต)',
+                    color: 'from-cyan-500 to-blue-600',
+                    desc: 'ทำหน้าที่กำหนดที่อยู่เชิงตรรกะ (Logical Address เช่น IP Address) และคำนวณหาเส้นทางที่ดีที่สุด (Routing) เพื่อส่งข้อมูลข้ามเครือข่ายไปยังปลายทาง',
+                    protocols: ['IPv4 / IPv6', 'ICMP (Ping)', 'OSPF', 'BGP', 'IPsec'],
+                    example: 'การทำงานของ Router ในการส่งข้อมูลจากประเทศไทยไปยังเซิร์ฟเวอร์ในต่างประเทศ'
+                },
+                {
+                    num: 2,
+                    name: 'Data Link Layer',
+                    thai: 'ชั้นเชื่อมโยงข้อมูล',
+                    pdu: 'Frame (เฟรม)',
+                    color: 'from-blue-500 to-indigo-600',
+                    desc: 'ทำหน้าที่จัดรูปแบบข้อมูลเป็นเฟรม ตรวจสอบความผิดพลาดเบื้องต้น และระบุที่อยู่ทางกายภาพ (Physical Address หรือ MAC Address) ในการส่งข้อมูลภายในเครือข่ายเดียวกัน',
+                    protocols: ['Ethernet (IEEE 802.3)', 'Wi-Fi (IEEE 802.11)', 'ARP', 'MAC'],
+                    example: 'การทำงานของ Switch ในการส่งข้อมูลไปยังการ์ดแลน (NIC) ของคอมพิวเตอร์แต่ละเครื่องในห้อง'
+                },
+                {
+                    num: 1,
+                    name: 'Physical Layer',
+                    thai: 'ชั้นกายภาพ',
+                    pdu: 'Bit (บิต 0 และ 1)',
+                    color: 'from-violet-500 to-purple-600',
+                    desc: 'เป็นชั้นล่างสุดที่เกี่ยวข้องกับอุปกรณ์ฮาร์ดแวร์และตัวกลางส่งสัญญาณ ทำหน้าที่แปลงข้อมูลดิจิทัล (0 และ 1) ให้เป็นสัญญาณไฟฟ้า คลื่นวิทยุ หรือสัญญาณแสง',
+                    protocols: ['สาย UTP (Cat5e/Cat6)', 'Fiber Optic', 'Bluetooth Radio', 'USB'],
+                    example: 'สายแลนที่เสียบหลังคอมพิวเตอร์ คลื่นสัญญาณ Wi-Fi ในอากาศ และสายไฟเบอร์ออปติกใต้ทะเล'
+                }
+            ];
+
+            const osiStackContainer = document.getElementById('osi-stack');
+            let activeOsiLayer = 7;
+
+            function renderOsiStack() {
+                osiStackContainer.innerHTML = osiLayers.map(layer => {
+                    const isSelected = layer.num === activeOsiLayer;
+                    return `
+                        <button onclick="selectOsiLayer(${layer.num})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 flex items-center justify-between group ${
+                            isSelected
+                            ? 'bg-cyber-card border-cyber-cyan shadow-lg shadow-cyber-cyan/15 scale-[1.02]'
+                            : 'bg-cyber-navy/70 border-cyber-border hover:border-cyber-cyan/40 hover:bg-cyber-card/50'
+                        }">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${layer.color} text-white font-bold text-sm flex items-center justify-center shadow">
+                                    L${layer.num}
+                                </span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base ${isSelected ? 'text-cyber-cyan' : 'text-white group-hover:text-cyber-cyan'} transition-colors">
+                                        ${layer.name}
+                                    </div>
+                                    <div class="text-xs text-slate-400">${layer.thai}</div>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-cyber-dark/80 text-slate-300 border border-cyber-border/60 hidden sm:inline-block">
+                                ${layer.pdu.split(' ')[0]}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            window.selectOsiLayer = function(layerNum) {
+                activeOsiLayer = layerNum;
+                const layer = osiLayers.find(l => l.num === layerNum);
+                renderOsiStack();
+                document.getElementById('osi-number-badge').textContent = layer.num;
+                document.getElementById('osi-name').textContent = layer.name;
+                document.getElementById('osi-thai-name').textContent = layer.thai;
+                document.getElementById('osi-pdu').textContent = layer.pdu;
+                document.getElementById('osi-desc').textContent = layer.desc;
+                document.getElementById('osi-example').textContent = layer.example;
+                document.getElementById('osi-protocols').innerHTML = layer.protocols.map(proto => `
+                    <span class="px-3 py-1.5 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan text-xs sm:text-sm font-medium">
+                        ${proto}
+                    </span>
+                `).join('');
+            };
+
+            selectOsiLayer(7);
+
+            // --- 5. Interactive Network Quiz Logic ---
+            const quizQuestions = [
+                {
+                    q: '1. เครือข่ายประเภทใดที่ครอบคลุมพื้นที่ขนาดใหญ่ที่สุด เช่น การเชื่อมต่อข้ามประเทศหรือทั่วโลก?',
+                    options: ['PAN (Personal Area Network)', 'LAN (Local Area Network)', 'MAN (Metropolitan Area Network)', 'WAN (Wide Area Network)'],
+                    answer: 3,
+                    explanation: 'ถูกต้อง! WAN (Wide Area Network) เป็นเครือข่ายบริเวณกว้างที่เชื่อมต่อข้ามประเทศหรือทั่วโลก เช่น ระบบอินเทอร์เน็ต'
+                },
+                {
+                    q: '2. อุปกรณ์เครือข่ายใดทำหน้าที่เลือกเส้นทางที่ดีที่สุด (Routing) ในการส่งข้อมูลข้ามเครือข่ายโดยอ้างอิงจาก IP Address?',
+                    options: ['Switch', 'Router', 'Access Point', 'Modem'],
+                    answer: 1,
+                    explanation: 'ถูกต้อง! Router ทำงานใน Layer 3 ทำหน้าที่วิเคราะห์ IP Address และจัดเส้นทาง (Routing) ข้ามวงเครือข่าย'
+                },
+                {
+                    q: '3. ในแบบจำลอง OSI 7 Layers ชั้นใดทำหน้าที่กำหนด IP Address และจัดเส้นทางของข้อมูล?',
+                    options: ['Layer 1: Physical Layer', 'Layer 2: Data Link Layer', 'Layer 3: Network Layer', 'Layer 4: Transport Layer'],
+                    answer: 2,
+                    explanation: 'ถูกต้อง! Layer 3 (Network Layer) รับผิดชอบเรื่อง IP Address และ Routing โดยมีหน่วยข้อมูลเรียกว่า Packet'
+                },
+                {
+                    q: '4. หน่วยข้อมูล (PDU) ของชั้น Data Link Layer (Layer 2) มีชื่อเรียกว่าอะไร?',
+                    options: ['Bit', 'Frame', 'Packet', 'Segment'],
+                    answer: 1,
+                    explanation: 'ถูกต้อง! Layer 2 (Data Link) มีหน่วยข้อมูลคือ Frame (ส่วน Layer 1 คือ Bit, Layer 3 คือ Packet, Layer 4 คือ Segment)'
+                },
+                {
+                    q: '5. โปรโตคอลใดอยู่ในชั้น Transport Layer (Layer 4) และเน้นความรวดเร็วในการส่งข้อมูล เช่น การดูไลฟ์สดหรือเล่นเกมออนไลน์?',
+                    options: ['HTTP', 'IP', 'TCP', 'UDP'],
+                    answer: 3,
+                    explanation: 'ถูกต้อง! UDP (User Datagram Protocol) ส่งข้อมูลได้อย่างรวดเร็วโดยไม่ต้องรอการตอบรับ เหมาะกับงานสตรีมมิ่งและเกมออนไลน์'
+                }
+            ];
+
+            let currentQ = 0;
+            let score = 0;
+            let answered = false;
+
+            const qText = document.getElementById('quiz-question');
+            const qOptions = document.getElementById('quiz-options');
+            const qFeedback = document.getElementById('quiz-feedback');
+            const qNextBtn = document.getElementById('quiz-next-btn');
+            const qProgressText = document.getElementById('quiz-progress-text');
+            const qProgressBar = document.getElementById('quiz-progress-bar');
+            const qScoreLive = document.getElementById('quiz-score-live');
+
+            function loadQuestion() {
+                answered = false;
+                const data = quizQuestions[currentQ];
+                qText.textContent = data.q;
+                qProgressText.textContent = `ข้อที่ ${currentQ + 1} จาก ${quizQuestions.length}`;
+                qProgressBar.style.width = `${((currentQ + 1) / quizQuestions.length) * 100}%`;
+                qScoreLive.textContent = `คะแนนปัจจุบัน: ${score}`;
+                
+                qFeedback.classList.add('hidden');
+                qNextBtn.classList.add('hidden');
+                qNextBtn.classList.remove('inline-flex');
+
+                qOptions.innerHTML = data.options.map((opt, idx) => `
+                    <button onclick="checkAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-xl bg-cyber-card/70 border border-cyber-border hover:border-cyber-cyan/60 hover:bg-cyber-card text-slate-200 text-sm sm:text-base transition-all flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-cyber-dark border border-cyber-border flex items-center justify-center text-xs font-bold text-cyber-cyan shrink-0">
+                            ${['ก', 'ข', 'ค', 'ง'][idx]}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+            }
+
+            window.checkAnswer = function(selectedIdx) {
+                if (answered) return;
+                answered = true;
+
+                const data = quizQuestions[currentQ];
+                const buttons = qOptions.querySelectorAll('.quiz-opt-btn');
+
+                buttons.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:border-cyber-cyan/60', 'hover:bg-cyber-card');
+                    if (idx === data.answer) {
+                        btn.classList.remove('bg-cyber-card/70', 'border-cyber-border');
+                        btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-white');
+                    } else if (idx === selectedIdx && selectedIdx !== data.answer) {
+                        btn.classList.remove('bg-cyber-card/70', 'border-cyber-border');
+                        btn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-200');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                });
+
+                qFeedback.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-500/10', 'border-rose-500/40', 'text-rose-200');
+                
+                if (selectedIdx === data.answer) {
+                    score++;
+                    qScoreLive.textContent = `คะแนนปัจจุบัน: ${score}`;
+                    qFeedback.classList.add('bg-emerald-500/10', 'border-emerald-500/40', 'text-emerald-200');
+                    qFeedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-400"></i> ${data.explanation}`;
+                } else {
+                    qFeedback.classList.add('bg-rose-500/10', 'border-rose-500/40', 'text-rose-200');
+                    qFeedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5 text-rose-400"></i> ยังไม่ถูกต้อง — ${data.explanation}`;
+                }
+
+                qNextBtn.querySelector('span').textContent = currentQ === quizQuestions.length - 1 ? 'ดูผลคะแนน' : 'ข้อถัดไป';
+                qNextBtn.classList.remove('hidden');
+                qNextBtn.classList.add('inline-flex');
+            };
+
+            qNextBtn.addEventListener('click', () => {
+                currentQ++;
+                if (currentQ < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showQuizResult();
+                }
+            });
+
+            function showQuizResult() {
+                document.getElementById('quiz-question-box').classList.add('hidden');
+                const resultBox = document.getElementById('quiz-result-box');
+                resultBox.classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = `${score} / ${quizQuestions.length} คะแนน`;
+                
+                let msg = '';
+                if (score === 5) msg = 'สุดยอดมาก! คุณตอบถูกทั้งหมด 5 ข้อ เข้าใจระบบเครือข่ายอย่างทะลุปรุโปร่ง';
+                else if (score >= 3) msg = 'ทำได้ดีมาก! คุณมีความเข้าใจพื้นฐานระบบเครือข่ายในเกณฑ์ดี ลองทบทวนอีกนิดเพื่อคะแนนเต็ม';
+                else msg = 'ไม่เป็นไร! ลองเลื่อนขึ้นไปทบทวนเนื้อหาด้านบน แล้วกลับมาทดสอบใหม่อีกครั้งนะ';
+                document.getElementById('quiz-final-message').textContent = msg;
+            }
+
+            document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+                currentQ = 0;
+                score = 0;
+                document.getElementById('quiz-result-box').classList.add('hidden');
+                document.getElementById('quiz-question-box').classList.remove('hidden');
+                loadQuestion();
+            });
+
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
